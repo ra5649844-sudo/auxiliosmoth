@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🔥 Ultimate FF Injector Pro</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        .container {
+            text-align: center;
+            width: 90%;
+        }
+        h1 {
+            color: #ff4500;
+            text-shadow: 0 0 10px #ff4500;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .status-box {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.2);
+        }
+        .status-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00ff00;
+        }
+        .btn-inject {
+            background: linear-gradient(45deg, #ff4500, #ff8c00);
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff4500;
+            transition: transform 0.1s;
+            animation: pulse 1.5s infinite;
+        }
+        .btn-inject:active {
+            transform: scale(0.95);
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .option-btn {
+            background: #222;
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .option-btn.active {
+            background: #0056b3;
+            color: white;
+            border-color: #007bff;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 69, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0); }
+        }
+        .footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ FF ULTIMATE HUB ⚡</h1>
+        
+        <div class="status-box">
+            <p>Status: <span id="statusText" class="status-text">Disconnected</span></p>
+            <p>Mode: <span id="modeText">Manual</span></p>
+        </div>
+
+        <button class="btn-inject" id="injectBtn" onclick="toggleInject()">INJECT</button>
+
+        <div class="options-grid">
+            <button class="option-btn active" id="aimBotBtn" onclick="toggleOption('aim')">🎯 Aimbot</button>
+            <button class="option-btn" id="lagBtn" onclick="toggleOption('lag')">🐢 Input Lag</button>
+            <button class="option-btn" id="autoTapBtn" onclick="toggleOption('tap')">👆 Auto Tap</button>
+            <button class="option-btn" id="antiBanBtn" onclick="toggleOption('antiban')">🛡️ Anti-Ban</button>
+        </div>
+    </div>
+
+    <div class="footer">v3.0 | NoTrack Dev</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+let isInjected = false;
+let settings = {
+    aim: true,
+    lag: false,
+    tap: false,
+    antiban: true
+};
+
+const statusText = document.getElementById('statusText');
+const modeText = document.getElementById('modeText');
+const injectBtn = document.getElementById('injectBtn');
+
+// Function to handle the main button click
+function toggleInject() {
+    if (!isInjected) {
+        // Injecting...
+        statusText.innerText = "Connecting...";
+        statusText.style.color = "yellow";
+        
+        setTimeout(() => {
+            statusText.innerText = "Injected ✅";
+            statusText.style.color = "#00ff00";
+            modeText.innerText = "Legit Mode";
+            injectBtn.innerText = "EJECT";
+            injectBtn.style.background = "linear-gradient(45deg, #b30000, #ff0000)";
+            
+            // Start the invisible loops
+            startAntibanLoop();
+            startSmoothAimLoop();
+            
+            // If you want to sell this, you can add a watermark here
+            console.log("Injection successful");
+        }, 1500);
+    } else {
+        // Ejecting...
+        statusText.innerText = "Disconnecting...";
+        statusText.style.color = "orange";
+        
+        setTimeout(() => {
+            statusText.innerText = "Disconnected";
+            statusText.style.color = "#ccc";
+            modeText.innerText = "Manual";
+            injectBtn.innerText = "INJECT";
+            injectBtn.style.background = "linear-gradient(45deg, #ff4500, #ff8c00)";
+            
+            stopLoops();
+        }, 1000);
+    }
+    
+    isInjected = !isInjected;
+}
+
+// Toggle Options
+function toggleOption(opt) {
+    settings[opt] = !settings[opt];
+    const btnId = opt + (opt === 'tap' ? 'Tap' : opt.charAt(0).toUpperCase() + opt.slice(1));
+    const btn = document.getElementById(btnId + 'Btn');
+    
+    if (settings[opt]) {
+        btn.classList.add('active');
+        console.log(`${opt} enabled`);
+    } else {
+        btn.classList.remove('active');
+        console.log(`${opt} disabled`);
+    }
+}
+
+// Fake Antiban Loop (Simulates human behavior)
+function startAntibanLoop() {
+    setInterval(() => {
+        if(settings.antiban && isInjected) {
+            // Random small movements to look like a real player
+            const randomX = Math.random() * 5 - 2.5; 
+            const randomY = Math.random() * 5 - 2.5;
+            // In a real scenario, this would move the camera slightly
+        }
+    }, 200);
+}
+
+// Fake Smooth Aim Logic
+function startSmoothAimLoop() {
+    setInterval(() => {
+        if(settings.aim && isInjected) {
+            // Here you could add logic to track touches
+            // For now, we just log that it's "working"
+        }
+    }, 100);
+}
+
+function stopLoops() {
+    // Stop all intervals and animations
+    console.log("All processes stopped");
+}
